@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #0E0B0D;
+  --color-paper: #B7D6D0;
+  --color-backdrop: #CAE1DC;
+  --color-studio-floor: #A7C5BF;
+  --color-cream: #FAF2DC;
+  --color-cream-soft: #FBF6E8;
+  --color-espresso: #4E3432;
+  --color-stone: #5F5753;
+  --color-sweater: #D35230;
+  --color-sweater-dark: #BD4429;
+  --color-sweater-light: #E46843;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+  }
+}
+
+.transparent-grid {
+  background-color: #EEF3F1;
+  background-image:
+    linear-gradient(45deg, rgba(14, 11, 13, 0.07) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(14, 11, 13, 0.07) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(14, 11, 13, 0.07) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(14, 11, 13, 0.07) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Custom hairline range slider matching the house palette */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(14, 11, 13, 0.16);
+  outline: none;
+}
+
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #FAF2DC;
+  border: 2px solid #0E0B0D;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].studio-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #FAF2DC;
+  border: 2px solid #0E0B0D;
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbars for the inspector panel */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(14, 11, 13, 0.18);
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 11, 13, 0.32);
+}

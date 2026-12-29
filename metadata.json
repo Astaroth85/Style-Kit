@@ -1,0 +1,6 @@
+{
+  "name": "Bobblehead Studio",
+  "description": "Interactive 2D still-frame character style studio for inspecting, comparing, exporting, and refining the Elevated Bobblehead stickman kit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
