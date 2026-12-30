@@ -18,7 +18,8 @@ export type Outfit =
   | 'denimJacket'
   | 'flannel'
   | 'turtleneck'
-  | 'dress';
+  | 'dress'
+  | 'zhongshan';
 
 export type TorsoShape =
   | 'egg'
@@ -1322,9 +1323,19 @@ export const Torso: FC<TorsoProps> = ({
                 </g>
               ) : null}
 
-              {/* Tailored center seam & vent (blazer) */}
-              {isBlazer ? (
+              {/* Tailored center seam & vent (blazer / zhongshan) */}
+              {isBlazer || outfit === 'zhongshan' ? (
                 <g transform={backDetailTransform}>
+                  {outfit === 'zhongshan' ? (
+                    <path
+                      d={`M ${-hemSpan} -142 Q 0 -135 ${hemSpan} -142`}
+                      fill="none"
+                      stroke={ink}
+                      strokeWidth={fineW}
+                      opacity={0.45}
+                      strokeLinecap="round"
+                    />
+                  ) : null}
                   <line x1={0} y1={-166} x2={0} y2={6} stroke={ink} strokeWidth={innerW} opacity={0.55} strokeLinecap="round" />
                   <path d="M -7 6 L -2 -34 L 2 -34 L 7 6" fill="none" stroke={ink} strokeWidth={innerW} strokeLinejoin="round" />
                 </g>
@@ -1357,8 +1368,8 @@ export const Torso: FC<TorsoProps> = ({
                 </g>
               ) : null}
 
-              {/* Back collar band on non-hooded, non-tank, non-turtleneck */}
-              {!isHoodie && outfit !== 'tankTop' && outfit !== 'turtleneck' ? (
+              {/* Back collar band on non-hooded, non-tank, non-turtleneck, non-zhongshan */}
+              {!isHoodie && outfit !== 'tankTop' && outfit !== 'turtleneck' && outfit !== 'zhongshan' ? (
                 <path
                   d={`M -34 -184 Q 0 ${outfit === 'polo' ? -158 : -168} 34 -184`}
                   fill="none"
@@ -1369,7 +1380,7 @@ export const Torso: FC<TorsoProps> = ({
               ) : null}
 
               {/* Tiny double-stitch back hem for non-ribbed casual tops */}
-              {!ribbed && !isBlazer && outfit !== 'dress' ? (
+              {!ribbed && !isBlazer && outfit !== 'dress' && outfit !== 'zhongshan' ? (
                 <path
                   d={`M ${-hemSpan} ${hemY + 4} Q 0 ${hemY + hemArch * 2 + 4} ${hemSpan} ${hemY + 4}`}
                   fill="none"
@@ -1565,6 +1576,49 @@ export const Torso: FC<TorsoProps> = ({
             </g>
           ) : null}
 
+          {/* 10b. ZHONGSHAN: tailored Mandarin-collar tunic suit with placket, 5 buttons & 4 flap pockets */}
+          {!backView && outfit === 'zhongshan' ? (
+            <g transform={detailTransform}>
+              {/* Subtle center placket strip */}
+              <rect
+                x={-8}
+                y={-178}
+                width={16}
+                height={186}
+                fill={mainDark}
+                opacity={0.34}
+              />
+              <line x1={-8} y1={-176} x2={-8} y2={6} stroke={ink} strokeWidth={fineW} opacity={0.55} />
+              <line x1={8} y1={-176} x2={8} y2={6} stroke={ink} strokeWidth={fineW} opacity={0.55} />
+              {/* Center collar seam & subtle shadow */}
+              <path d="M -38 -172 Q 0 -162 38 -172" fill="none" stroke={ink} strokeWidth={innerW * 0.85} opacity={0.55} strokeLinecap="round" />
+              {/* 5 crisp buttoned placket closures */}
+              {[-152, -120, -88, -56, -24].map((by) => (
+                <circle
+                  key={`zs-btn-${by}`}
+                  cx={0}
+                  cy={by}
+                  r={4.2}
+                  fill={mainDark}
+                  stroke={accent}
+                  strokeWidth={fineW * 0.72}
+                />
+              ))}
+              {/* Twin buttoned chest flap pockets */}
+              <path d="M -52 -128 L -18 -128 L -20 -96 L -50 -96 Z" fill={main} stroke={ink} strokeWidth={innerW} strokeLinejoin="round" />
+              <path d="M 18 -128 L 52 -128 L 50 -96 L 20 -96 Z" fill={main} stroke={ink} strokeWidth={innerW} strokeLinejoin="round" />
+              <path d="M -52 -128 L -35 -114 L -18 -128 Z M 18 -128 L 35 -114 L 52 -128 Z" fill={mainDark} stroke={ink} strokeWidth={innerW * 0.85} strokeLinejoin="round" />
+              <circle cx={-35} cy={-120} r={2.5} fill={accent} stroke={ink} strokeWidth={fineW * 0.55} />
+              <circle cx={35} cy={-120} r={2.5} fill={accent} stroke={ink} strokeWidth={fineW * 0.55} />
+              {/* Lower hip flap pockets */}
+              <path d="M -56 -56 L -18 -56 L -20 -20 L -54 -20 Z" fill={main} stroke={ink} strokeWidth={innerW * 0.9} strokeLinejoin="round" />
+              <path d="M 18 -56 L 56 -56 L 54 -20 L 20 -20 Z" fill={main} stroke={ink} strokeWidth={innerW * 0.9} strokeLinejoin="round" />
+              <path d="M -56 -56 L -37 -44 L -18 -56 Z M 18 -56 L 37 -44 L 56 -56 Z" fill={mainDark} stroke={ink} strokeWidth={innerW * 0.8} strokeLinejoin="round" />
+              <circle cx={-37} cy={-49} r={2.3} fill={accent} stroke={ink} strokeWidth={fineW * 0.5} />
+              <circle cx={37} cy={-49} r={2.3} fill={accent} stroke={ink} strokeWidth={fineW * 0.5} />
+            </g>
+          ) : null}
+
           {/* 11. DRESS: scoop neckline, contrast sash belt & gentle skirt pleat folds */}
           {!backView && outfit === 'dress' ? (
             <g transform={detailTransform}>
@@ -1720,6 +1774,48 @@ export const Torso: FC<TorsoProps> = ({
               strokeLinecap="round"
             />
           ))}
+        </g>
+      ) : null}
+
+      {/* Zhongshan structured standing Mandarin collar extending above neckline (front + back) */}
+      {outfit === 'zhongshan' ? (
+        <g transform={`translate(${((backView ? -detailShiftX * 0.4 : detailShiftX * 0.5) * w).toFixed(1)} 0)`}>
+          <path
+            d={`M ${-34 * w} ${(neckTopY + 11) * k} C ${-36 * w} ${(neckTopY - 16) * k} ${36 * w} ${(neckTopY - 16) * k} ${34 * w} ${(neckTopY + 11) * k} Q 0 ${(neckTopY + 20) * k} ${-34 * w} ${(neckTopY + 11) * k} Z`}
+            fill={main}
+            stroke={ink}
+            strokeWidth={outlineW}
+            strokeLinejoin="round"
+          />
+          <path
+            d={`M ${-26 * w} ${(neckTopY - 7) * k} Q 0 ${(neckTopY - 2) * k} ${26 * w} ${(neckTopY - 7) * k}`}
+            fill="none"
+            stroke={mainLight}
+            strokeWidth={outlineW * 0.36}
+            opacity={0.55}
+            strokeLinecap="round"
+          />
+          {!backView ? (
+            <>
+              <line
+                x1={0}
+                y1={(neckTopY - 10) * k}
+                x2={0}
+                y2={(neckTopY + 16) * k}
+                stroke={ink}
+                strokeWidth={outlineW * 0.72}
+                strokeLinecap="round"
+              />
+              <circle
+                cx={0}
+                cy={(neckTopY - 1) * k}
+                r={3.2 * Math.max(0.85, w)}
+                fill={accent}
+                stroke={ink}
+                strokeWidth={outlineW * 0.35}
+              />
+            </>
+          ) : null}
         </g>
       ) : null}
 

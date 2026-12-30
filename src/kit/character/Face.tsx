@@ -126,6 +126,27 @@ export const StyledDotEye: FC<{
       </g>
     );
   }
+  if (design === 'calmAlmond') {
+    const dir = x < 0 ? 1 : -1;
+    const w = 15 * sRx;
+    const h = 6.2 * sRy * Math.max(0.7, open);
+    return (
+      <g>
+        <path
+          d={`M ${x - w} ${y + 1} Q ${x} ${y - h * 1.15} ${x + w} ${y + 1} Q ${x} ${y + h * 1.05} ${x - w} ${y + 1} Z`}
+          fill={ink}
+        />
+        <path
+          d={`M ${x - w - 1.5} ${y + (dir > 0 ? 0.5 : -0.5)} Q ${x} ${y - h * 1.45} ${x + w + 1.5} ${y + (dir > 0 ? -0.5 : 0.5)}`}
+          fill="none"
+          stroke={ink}
+          strokeWidth={3.2}
+          strokeLinecap="round"
+        />
+        <circle cx={x - 2.4 + gx * 0.5} cy={y - 1 + gy * 0.4} r={2.0} fill="#FFFFFF" opacity={0.9} />
+      </g>
+    );
+  }
   if (design === 'tiredBag') {
     // Exhausted Wojak/doomer eyes: lumpy half-lidded sclera, tiny tired pupil,
     // double sketchy under-eye bag lines (slightly asymmetric left vs right).
@@ -460,6 +481,16 @@ export const StyledBrow: FC<{
       </g>
     );
   }
+  if (design === 'composed') {
+    const d = isL
+      ? 'M -19 2 C -9 -5 6 -6 19 -1'
+      : 'M -19 -1 C -6 -6 9 -5 19 2';
+    return (
+      <g transform={transform}>
+        <path d={d} fill="none" stroke={ink} strokeWidth={6.4} strokeLinecap="round" />
+      </g>
+    );
+  }
   if (design === 'highArch') {
     return (
       <g transform={transform}>
@@ -668,7 +699,8 @@ export const isMemeLip = (d: LipDesign): boolean =>
   d === 'manicGrin' ||
   d === 'flatLine' ||
   d === 'gritTeeth' ||
-  d === 'nervousSmile';
+  d === 'nervousSmile' ||
+  d === 'gentleSmile';
 
 export const MemeMouth: FC<{design: LipDesign; ink: string; strokeW?: number}> = ({
   design,
@@ -771,6 +803,26 @@ export const MemeMouth: FC<{design: LipDesign; ink: string; strokeW?: number}> =
       <g>
         <path d="M -23 5 Q -14 0 -6 4 Q 4 8 13 2 Q 20 -1 24 -4" {...line} />
         <path d="M -26 2 L -21 9 M 22 -7 L 27 -1" {...line} strokeWidth={strokeW * 0.62} opacity={0.72} />
+      </g>
+    );
+  }
+  if (design === 'gentleSmile') {
+    // Poised, warm closed smile with soft outer corner ticks and subtle lower-lip hint.
+    return (
+      <g>
+        <path d="M -22 -1 Q 0 11 22 -1" {...line} />
+        <path
+          d="M -24 -4 C -23 -1 -22 1 -20 2 M 24 -4 C 23 -1 22 1 20 2"
+          {...line}
+          strokeWidth={strokeW * 0.56}
+          opacity={0.7}
+        />
+        <path
+          d="M -7 11 Q 0 14 7 11"
+          {...line}
+          strokeWidth={strokeW * 0.45}
+          opacity={0.35}
+        />
       </g>
     );
   }

@@ -227,7 +227,7 @@ const resolve = (p: CharacterProps): Resolved => {
     proportions,
     expression: p.expression ?? 'neutral',
     face: safeFace,
-    faceStyle: p.faceStyle ?? 'classic',
+    faceStyle: p.faceStyle ?? lk?.faceStyle ?? 'classic',
     eyeDesign: p.eyeDesign,
     browDesign: p.browDesign,
     lipDesign: p.lipDesign,

@@ -186,6 +186,7 @@ export const HAIR_STYLES: HairStyle[] = [
   'buzz',
   'sidePart',
   'slickBack',
+  'executive',
   'lowBun',
   'friar',
   'spaceBuns',
@@ -259,6 +260,7 @@ export const OUTFIT_STYLES: Outfit[] = [
   'flannel',
   'turtleneck',
   'dress',
+  'zhongshan',
 ];
 export const PROP_NAMES: PropName[] = ['none', 'phone', 'mug', 'pointer', 'paper'];
 export const SKIN_NAMES = Object.keys(SKINS) as SkinName[];
@@ -335,6 +337,8 @@ export const applyLookDefaults = (
 ): CharacterState => {
   const lk: Look = LOOKS[lookName];
   const lkEyewear = lk.eyewear ?? (lk.glasses ? 'round' : 'none');
+  const lkFaceStyle: FaceStyle = lk.faceStyle ?? 'classic';
+  const lkFacePreset = FACE_STYLE_PRESETS[lkFaceStyle] ?? FACE_STYLE_PRESETS.classic;
   return {
     look: lookName,
     proportions: lk.proportions ?? current?.proportions ?? 'stick',
@@ -343,10 +347,10 @@ export const applyLookDefaults = (
     actionKey: current?.actionKey ?? 'wave',
     customPose: current?.customPose ?? null,
     faceMode: current?.faceMode ?? 'authored',
-    faceStyle: 'classic',
-    eyeDesign: 'classic',
-    browDesign: 'classic',
-    lipDesign: 'classic',
+    faceStyle: lkFaceStyle,
+    eyeDesign: lkFacePreset.eyeDesign,
+    browDesign: lkFacePreset.browDesign,
+    lipDesign: lkFacePreset.lipDesign,
     expression: current?.expression ?? 'happy',
     facePreset: current?.facePreset ?? 'happy',
     mouthOverride: current?.mouthOverride ?? 'auto',

@@ -30,6 +30,7 @@ export type HairStyle =
   | 'buzz'
   | 'sidePart'
   | 'slickBack'
+  | 'executive'
   | 'lowBun'
   | 'friar'
   | 'spaceBuns'
@@ -216,6 +217,17 @@ const SLICK_BACK_LINES = [
   'M -24 -110 C -20 -132 -16 -150 -10 -164',
   'M 24 -110 C 20 -132 16 -150 10 -164',
   'M 62 -104 C 56 -126 44 -146 28 -158',
+];
+
+// 'executive': thick, neat brushed-back dome crop with a clean arched hairline and tapered temples.
+const EXECUTIVE_D =
+  'M -116 18 C -132 -10 -138 -56 -126 -104 C -114 -148 -80 -180 -36 -188 C -12 -192 12 -192 36 -188 C 80 -180 114 -148 126 -104 C 138 -56 132 -10 116 18 C 108 4 104 -18 98 -44 C 92 -68 84 -86 68 -96 C 48 -108 24 -112 0 -112 C -24 -112 -48 -108 -68 -96 C -84 -86 -92 -68 -98 -44 C -104 -18 -108 4 -116 18 Z';
+const EXECUTIVE_LINES = [
+  'M -74 -102 C -66 -128 -52 -152 -32 -168',
+  'M -38 -114 C -32 -140 -24 -160 -14 -176',
+  'M 0 -116 C 0 -142 0 -162 0 -178',
+  'M 38 -114 C 32 -140 24 -160 14 -176',
+  'M 74 -102 C 66 -128 52 -152 32 -168',
 ];
 
 // 'longBob': plush shoulder-length bob matching 'bob' silhouette & bangs, extended longer.
@@ -795,7 +807,9 @@ export const Hair: FC<HairProps> = ({
                       ? SIDE_PART_D
                       : style === 'slickBack'
                         ? SLICK_BACK_D
-                        : style === 'longBob'
+                        : style === 'executive'
+                          ? EXECUTIVE_D
+                          : style === 'longBob'
                           ? LONG_BOB_FRONT_D
                           : style === 'lowBun'
                             ? LOW_BUN_D
@@ -838,7 +852,9 @@ export const Hair: FC<HairProps> = ({
                           ? SIDE_PART_LINES
                           : style === 'slickBack'
                             ? SLICK_BACK_LINES
-                            : style === 'lowBun'
+                            : style === 'executive'
+                              ? EXECUTIVE_LINES
+                              : style === 'lowBun'
                               ? LOW_BUN_LINES
                               : style === 'spaceBuns'
                                 ? SPACE_BUNS_LINES
@@ -1167,6 +1183,16 @@ export const HairBackView: FC<HairProps> = ({
       'M -20 -140 C -16 -90 -14 -38 -14 18',
       'M 20 -140 C 16 -90 14 -38 14 18',
       'M 58 -126 C 52 -78 48 -32 48 14',
+    ];
+  } else if (style === 'executive') {
+    capD =
+      'M -114 28 C -132 -4 -138 -56 -126 -104 C -114 -148 -80 -178 -36 -186 C -12 -190 12 -190 36 -186 C 80 -178 114 -148 126 -104 C 138 -56 132 -4 114 28 C 92 38 68 42 44 46 C 22 50 10 54 0 54 C -10 54 -22 50 -44 46 C -68 42 -92 38 -114 28 Z';
+    strands = [
+      'M -68 -134 C -62 -86 -56 -36 -54 12',
+      'M -30 -156 C -26 -104 -22 -48 -20 18',
+      'M 0 -162 C 0 -108 0 -52 0 22',
+      'M 30 -156 C 26 -104 22 -48 20 18',
+      'M 68 -134 C 62 -86 56 -36 54 12',
     ];
   } else if (style === 'lowBun') {
     capD =
@@ -1531,6 +1557,14 @@ export const HairProfileView: FC<HairProps & {dir?: -1 | 1; rear?: boolean}> = (
         'M -74 -116 C -26 -140 28 -142 74 -120',
         'M -88 -66 C -38 -88 18 -90 66 -74',
       ];
+    } else if (style === 'executive') {
+      mainD =
+        'M 48 42 C -12 52 -88 42 -128 10 C -152 -28 -154 -84 -128 -132 C -104 -172 -60 -192 -8 -192 C 44 -192 90 -170 114 -130 C 124 -112 120 -94 102 -84 C 84 -80 66 -72 52 -54 C 46 -24 48 10 48 42 Z';
+      strands = [
+        'M -76 -126 C -26 -152 30 -154 78 -130',
+        'M -92 -76 C -40 -100 18 -102 68 -84',
+        'M -70 -26 C -28 -44 16 -46 46 -38',
+      ];
     } else if (style === 'spaceBuns' || style === 'braids' || style === 'sidePony') {
       mainD =
         'M 48 44 C -10 52 -84 44 -124 12 C -146 -22 -146 -78 -122 -122 C -98 -158 -54 -176 -2 -176 C 52 -176 96 -154 120 -116 C 134 -94 134 -74 118 -64 C 98 -68 78 -66 60 -52 C 48 -24 48 12 48 44 Z';
@@ -1611,6 +1645,14 @@ export const HairProfileView: FC<HairProps & {dir?: -1 | 1; rear?: boolean}> = (
       strands = [
         'M -72 -120 C -26 -144 26 -146 72 -126',
         'M -84 -78 C -38 -100 14 -102 58 -86',
+      ];
+    } else if (style === 'executive') {
+      mainD =
+        'M -38 44 C -78 52 -118 36 -138 2 C -158 -32 -158 -86 -134 -132 C -110 -174 -66 -194 -12 -194 C 42 -194 88 -174 114 -136 C 124 -120 118 -104 100 -96 C 74 -90 44 -80 16 -74 C -4 -70 -16 -68 -24 -72 C -30 -36 -32 10 -38 44 Z';
+      strands = [
+        'M -76 -128 C -26 -154 28 -156 76 -134',
+        'M -88 -82 C -38 -106 16 -108 62 -92',
+        'M -72 -28 C -30 -44 10 -46 38 -38',
       ];
     } else if (style === 'spaceBuns' || style === 'braids' || style === 'sidePony') {
       mainD =

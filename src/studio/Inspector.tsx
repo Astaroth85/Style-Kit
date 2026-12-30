@@ -110,7 +110,8 @@ export const Inspector: FC<InspectorProps> = ({
     state.outfit === 'polo' ||
     state.outfit === 'flannel' ||
     state.outfit === 'zipJacket' ||
-    state.outfit === 'dress';
+    state.outfit === 'dress' ||
+    state.outfit === 'zhongshan';
 
   const activeFacePreset =
     FACE_STYLE_PRESETS[state.faceStyle ?? 'classic'] ?? FACE_STYLE_PRESETS.classic;
@@ -770,7 +771,9 @@ export const Inspector: FC<InspectorProps> = ({
                       ? 'Collar Stripe'
                       : state.outfit === 'dress'
                         ? 'Belt Sash'
-                        : 'Accent'}
+                        : state.outfit === 'zhongshan'
+                          ? 'Buttons & Trim'
+                          : 'Accent'}
             </div>
             <ColorSwatchRow
               label="Accent"

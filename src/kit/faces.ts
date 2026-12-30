@@ -21,7 +21,8 @@ export type EyeDesign =
   | 'unhingedEye'
   | 'deadpan'
   | 'rageEye'
-  | 'sideShift';
+  | 'sideShift'
+  | 'calmAlmond';
 
 export type BrowDesign =
   | 'classic'
@@ -40,6 +41,7 @@ export type BrowDesign =
   | 'flatSlump'
   | 'crushed'
   | 'worriedWobble'
+  | 'composed'
   | 'none';
 
 export type LipDesign =
@@ -57,7 +59,8 @@ export type LipDesign =
   | 'manicGrin'
   | 'flatLine'
   | 'gritTeeth'
-  | 'nervousSmile';
+  | 'nervousSmile'
+  | 'gentleSmile';
 
 export type FaceStyle =
   | 'classic'
@@ -75,7 +78,8 @@ export type FaceStyle =
   | 'unhinged'
   | 'done'
   | 'rage'
-  | 'awkward';
+  | 'awkward'
+  | 'statesman';
 
 export type MouthShape =
   | 'smile' | 'frown' | 'flat' | 'smirk' | 'wavy' | 'grin' | 'teeth'
@@ -104,6 +108,7 @@ export const EYE_DESIGN_LIST: EyeDesign[] = [
   'deadpan',
   'rageEye',
   'sideShift',
+  'calmAlmond',
 ];
 
 export const BROW_DESIGN_LIST: BrowDesign[] = [
@@ -123,6 +128,7 @@ export const BROW_DESIGN_LIST: BrowDesign[] = [
   'flatSlump',
   'crushed',
   'worriedWobble',
+  'composed',
   'none',
 ];
 
@@ -142,6 +148,7 @@ export const LIP_DESIGN_LIST: LipDesign[] = [
   'flatLine',
   'gritTeeth',
   'nervousSmile',
+  'gentleSmile',
 ];
 
 export const FACE_STYLE_PRESETS: Record<FaceStyle, FacePartSelection> = {
@@ -161,6 +168,7 @@ export const FACE_STYLE_PRESETS: Record<FaceStyle, FacePartSelection> = {
   done: {eyeDesign: 'deadpan', browDesign: 'flatSlump', lipDesign: 'flatLine'},
   rage: {eyeDesign: 'rageEye', browDesign: 'crushed', lipDesign: 'gritTeeth'},
   awkward: {eyeDesign: 'sideShift', browDesign: 'worriedWobble', lipDesign: 'nervousSmile'},
+  statesman: {eyeDesign: 'calmAlmond', browDesign: 'composed', lipDesign: 'gentleSmile'},
 };
 
 export const FACE_STYLE_LIST: FaceStyle[] = [
@@ -180,6 +188,7 @@ export const FACE_STYLE_LIST: FaceStyle[] = [
   'done',
   'rage',
   'awkward',
+  'statesman',
 ];
 
 export const resolveFaceParts = (
@@ -214,6 +223,7 @@ export const EYE_DESIGN_METRICS: Record<EyeDesign, {eyeX: number; eyeYOffset: nu
   deadpan: {eyeX: 47, eyeYOffset: 3, arcW: 17, arcStroke: 6},
   rageEye: {eyeX: 46, eyeYOffset: 1, arcW: 18, arcStroke: 6.5},
   sideShift: {eyeX: 46, eyeYOffset: 0, arcW: 16, arcStroke: 5.2},
+  calmAlmond: {eyeX: 48, eyeYOffset: 1, arcW: 16, arcStroke: 6.4},
 };
 
 export const LIP_DESIGN_METRICS: Record<LipDesign, {scaleX: number; scaleY: number; yOffset: number; strokeW: number}> = {
@@ -232,6 +242,7 @@ export const LIP_DESIGN_METRICS: Record<LipDesign, {scaleX: number; scaleY: numb
   flatLine: {scaleX: 1, scaleY: 1, yOffset: 2, strokeW: 4.4},
   gritTeeth: {scaleX: 1.08, scaleY: 1, yOffset: 3, strokeW: 4.5},
   nervousSmile: {scaleX: 1.14, scaleY: 1, yOffset: 2, strokeW: 4.0},
+  gentleSmile: {scaleX: 1.04, scaleY: 1, yOffset: 1, strokeW: 4.6},
 };
 
 export type FaceState = {

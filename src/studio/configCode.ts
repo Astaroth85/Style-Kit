@@ -22,6 +22,7 @@ export const generateCharacterJsx = (s: CharacterState): string => {
   const lkBuild = lk.build ?? 0;
   const lkWrinkled = normalizeWrinkleLevel(lk.wrinkled);
   const lkSkin = lk.skinTone ?? 'porcelain';
+  const lkFaceStyle = lk.faceStyle ?? 'classic';
   const hour = s.clockHour ?? 6;
 
   const lines: string[] = [];
@@ -49,7 +50,7 @@ export const generateCharacterJsx = (s: CharacterState): string => {
 
   const fStyle = s.faceStyle ?? 'classic';
   const fPreset = FACE_STYLE_PRESETS[fStyle] ?? FACE_STYLE_PRESETS.classic;
-  if (fStyle !== 'classic') lines.push(`faceStyle="${fStyle}"`);
+  if (fStyle !== lkFaceStyle) lines.push(`faceStyle="${fStyle}"`);
   if (s.eyeDesign && s.eyeDesign !== fPreset.eyeDesign) lines.push(`eyeDesign="${s.eyeDesign}"`);
   if (s.browDesign && s.browDesign !== fPreset.browDesign) lines.push(`browDesign="${s.browDesign}"`);
   if (s.lipDesign && s.lipDesign !== fPreset.lipDesign) lines.push(`lipDesign="${s.lipDesign}"`);

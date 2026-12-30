@@ -11,6 +11,7 @@ import type {SkinName} from './character/shading';
 import type {ProportionName} from './poses';
 
 import type {WrinkleLevel} from './character/Face';
+import type {FaceStyle} from './faces';
 
 export type Look = {
   hair: HairStyle;
@@ -33,6 +34,7 @@ export type Look = {
   torsoShape?: TorsoShape;
   build?: number;
   wrinkled?: boolean | WrinkleLevel;
+  faceStyle?: FaceStyle;
 };
 
 export const LOOKS = {
@@ -80,6 +82,14 @@ export const LOOKS = {
     accent: '#E8B84B',
     skinTone: 'bronze', neck: 'scarf', neckColor: '#E8B84B',
     proportions: 'tall', torsoShape: 'wedge', build: 0,
+  },
+  xiJinping: {
+    hair: 'executive', hairColor: '#232126', outfit: 'zhongshan',
+    garment: '#2E3440', garmentDark: '#1C2029', garmentLight: '#434C5E',
+    accent: '#C9B382',
+    skinTone: 'peach',
+    faceStyle: 'statesman',
+    proportions: 'stick', torsoShape: 'capsule', build: 0, wrinkled: 1,
   },
 } satisfies Record<string, Look>;
 
